@@ -196,7 +196,8 @@ function obnov(){
   if(!N||!$('#nak'))return;
   document.querySelectorAll('.it').forEach(o=>{const v=ma(o.dataset.k);o.classList.toggle('on',v);o.querySelector('input').checked=v});
   const p=polozky(N).filter(kup),h=p.filter(x=>ma(kl(N,x))),zb=p.reduce((a,x)=>a+cena(x),0)-h.reduce((a,x)=>a+cena(x),0);
-  $('#sou').textContent=h.length==p.length?'Všechno je koupené.':`Koupeno ${h.length} z ${p.length}, zbývá asi ${cz(zb)} Kč`;
+  const mes=M.nakupy.flatMap(polozky).filter(kup).reduce((a,x)=>a+cena(x),0);
+  $('#sou').innerHTML=(h.length==p.length?'Všechno je koupené':`Koupeno ${h.length} z ${p.length}, zbývá asi ${cz(zb)}\u00a0Kč`)+` <span style="white-space:nowrap">(celý měsíc ${cz(mes)}\u00a0Kč)</span>`;
   $('#prb').style.width=h.length/p.length*100+'%'}
 
 function vRecepty(){return hlava('<h1>Recepty</h1>')+`<main class="w">${vysl()}</main>`}
