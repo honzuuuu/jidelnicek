@@ -1,5 +1,5 @@
 /* Aplikace jde otevřít i bez internetu. Nejdřív zkusí novou verzi ze sítě, jinak použije uloženou. */
-const CACHE='jidelnicek-c6bb5fa260';
+const CACHE='jidelnicek-073adfc376';
 const ZAKLAD=['./','manifest.webmanifest','ikona.svg','ikona-180.png','ikona-192.png','ikona-512.png','mesice.json'];
 const cerstve=r=>fetch(r,{cache:'no-cache'});
 async function ulozMesice(c){
